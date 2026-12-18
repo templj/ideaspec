@@ -37,6 +37,5 @@ def load_JSON_to_df(folder: str | os.PathLike[str]) -> pd.DataFrame:
 
     df = pd.json_normalize(data)
     df.sort_values(by=["filename", "start_time"], inplace=True)
-    df.reset_index(drop=True, inplace=True)
 
     return df
