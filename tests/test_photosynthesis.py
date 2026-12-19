@@ -1,3 +1,5 @@
+"""Tests for photosynthesis parameter calculations."""
+
 import unittest
 
 import ideaspec as idea

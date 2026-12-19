@@ -1,29 +1,40 @@
-import importlib as _importlib
-import inspect as _inspect
-import pkgutil as _pkgutil
+"""IDEAspec data processing and analysis utilities."""
 
+from .ecs import (
+    calculate_gh_plus,
+    calculate_initial_slope,
+    calculate_vh_plus,
+    exponential_decay,
+    fit_exponential_decay,
+)
+from .parsing import load_JSON_to_df
+from .photosynthesis import (
+    calculate_fv_fm,
+    calculate_npq,
+    calculate_phi2,
+    calculate_ql,
+    calculate_qp,
+)
+from .processing import flatten_list, subtract_linear_baseline
+from .spectral import (
+    calculate_delta_absorbance,
+    get_effective_extinction_coefficients,
+)
 
-def _load_public_functions() -> None:
-    loaded: list[str] = []
-
-    for module_info in _pkgutil.iter_modules(__path__):
-        if module_info.ispkg or module_info.name.startswith("_"):
-            continue
-
-        module = _importlib.import_module(f".{module_info.name}", __name__)
-
-        for name, obj in vars(module).items():
-            if (
-                name.startswith("_")
-                or not _inspect.isfunction(obj)
-                or obj.__module__ != module.__name__
-                or name in loaded
-            ):
-                continue
-
-            globals()[name] = obj
-            loaded.append(name)
-
-
-_load_public_functions()
-del _load_public_functions
+__all__ = [
+    "calculate_delta_absorbance",
+    "calculate_fv_fm",
+    "calculate_gh_plus",
+    "calculate_initial_slope",
+    "calculate_npq",
+    "calculate_phi2",
+    "calculate_ql",
+    "calculate_qp",
+    "calculate_vh_plus",
+    "exponential_decay",
+    "fit_exponential_decay",
+    "flatten_list",
+    "get_effective_extinction_coefficients",
+    "load_JSON_to_df",
+    "subtract_linear_baseline",
+]

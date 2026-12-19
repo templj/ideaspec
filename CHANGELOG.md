@@ -6,6 +6,10 @@ Notable changes to this project are documented here.
 
 ### Added
 
+- Add ECS analysis functions `calculate_initial_slope`, `exponential_decay`,
+  `fit_exponential_decay`, and `calculate_vh_plus` (`gH+ * ECSt`); add
+  `calculate_gh_plus` to calculate conductivity as the reciprocal of the decay
+  time constant.
 - Add `get_effective_extinction_coefficients` to provide a labeled DataFrame
   of photosynthetic effective extinction coefficients by component and wavelength.
 - Add `flatten_list` to flatten a list of lists by one level.
@@ -19,7 +23,8 @@ Notable changes to this project are documented here.
   Fs and Fm′.
 - Add `calculate_qp` and `calculate_ql` to calculate open PSII reaction centers
   using the puddle and lake models, respectively.
-- Add tests for photosynthesis calculations in `tests/test_photosynthesis.py`.
+- Add tests for photosynthesis calculations in `tests/test_photosynthesis.py`
+  and list flattening in `tests/test_processing.py`.
 
 ## [0.1.0] - 2026-12-18
 

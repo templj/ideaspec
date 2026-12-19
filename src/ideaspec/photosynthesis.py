@@ -70,6 +70,13 @@ def calculate_qp(fs: float, fo_prime: float, fm_prime: float) -> float:
 
     Raises:
         ZeroDivisionError: If ``fm_prime`` equals ``fo_prime``.
+
+    Source:
+        Krause, G. H., Vernotte, C., and Briantais, J.-M. (1982).
+        Photoinduced quenching of chlorophyll fluorescence in intact
+        chloroplasts and algae. Resolution into two components. Biochimica et
+        Biophysica Acta (BBA) - Bioenergetics 679, 116-124.
+        doi:10.1016/0005-2728(82)90262-6
     """
     return (fm_prime - fs) / (fm_prime - fo_prime)
 
@@ -91,6 +98,12 @@ def calculate_ql(fs: float, fo_prime: float, fm_prime: float) -> float:
     Raises:
         ZeroDivisionError: If ``fm_prime`` equals ``fo_prime`` or ``fs`` is
             zero.
+
+    Source:
+        Kramer, D. M., Johnson, G., Kiirats, O., and Edwards, G. E. (2004).
+        New fluorescence parameters for the determination of QA redox state
+        and excitation energy fluxes. Photosynth. Res. 79: 209-218.
+        doi:10.1023/B:PRES.0000015391.99477.0d
     """
     qp = calculate_qp(fs, fo_prime, fm_prime)
     return qp * (fo_prime / fs)
