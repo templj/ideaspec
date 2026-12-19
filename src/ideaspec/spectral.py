@@ -1,3 +1,4 @@
+import numpy as np
 import pandas as pd
 
 
@@ -10,6 +11,29 @@ _EFFECTIVE_EXTINCTION_COEFFICIENTS = {
     545: [-0.17, 0.62, 0.02, 0.05],
 }
 _COMPONENTS = ["ECS", "qE", "Zx", "Drift"]
+
+
+def calculate_delta_absorbance(
+    raw: list[float] | np.ndarray,
+    reference: list[float] | np.ndarray,
+) -> np.ndarray:
+    """Calculate delta absorbance as ``-log10(raw / reference)``.
+
+    Inputs are converted to NumPy arrays before calculation. Their shapes must
+    be compatible for NumPy broadcasting. Non-positive ratios produce ``NaN``
+    or infinity according to NumPy's ``log10`` behavior.
+
+    Raises:
+        TypeError: If either input is not a list or NumPy array.
+    """
+    if not isinstance(raw, (list, np.ndarray)):
+        raise TypeError("raw must be a list or NumPy array")
+    if not isinstance(reference, (list, np.ndarray)):
+        raise TypeError("reference must be a list or NumPy array")
+
+    raw_array = np.asarray(raw)
+    reference_array = np.asarray(reference)
+    return -np.log10(raw_array / reference_array)
 
 
 def get_effective_extinction_coefficients() -> pd.DataFrame:

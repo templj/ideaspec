@@ -15,6 +15,7 @@ name = "ideaspec"
 version = "0.1.0"
 source = { editable = "." }
 dependencies = [
+    { name = "numpy" },
     { name = "pandas" },
 ]
 
@@ -24,7 +25,10 @@ dev = [
 ]
 
 [package.metadata]
-requires-dist = [{ name = "pandas", specifier = ">=3.1.2" }]
+requires-dist = [
+    { name = "numpy", specifier = ">=2.3.0" },
+    { name = "pandas", specifier = ">=3.1.2" },
+]
 
 [package.metadata.requires-dev]
 dev = [{ name = "ruff", specifier = ">=0.17.7" }]
