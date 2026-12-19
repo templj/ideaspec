@@ -1,3 +1,5 @@
+"""Functions and reference data for spectroscopic measurements."""
+
 import numpy as np
 import pandas as pd
 

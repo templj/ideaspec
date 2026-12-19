@@ -1,3 +1,6 @@
+"""General-purpose data processing utilities."""
+
+
 def flatten_list[T](items: list[list[T]]) -> list[T]:
     """Flatten a list of lists by one level.
 

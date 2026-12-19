@@ -1,3 +1,5 @@
+"""Functions for loading and parsing IDEAspec data files."""
+
 import json
 import os
 from typing import Any

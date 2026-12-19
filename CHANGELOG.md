@@ -11,6 +11,14 @@ Notable changes to this project are documented here.
 - Add `flatten_list` to flatten a list of lists by one level.
 - Add `calculate_delta_absorbance` to calculate `-log10(raw / reference)`
   for pandas Series or DataFrames.
+- Add `calculate_fv_fm` to calculate the maximum quantum yield of PSII from
+  Fo and Fm.
+- Add `calculate_npq` to calculate nonphotochemical quenching from Fm and Fm′.
+- Add `calculate_phi2` to calculate the effective quantum yield of PSII from
+  Fs and Fm′.
+- Add `calculate_qp` and `calculate_ql` to calculate open PSII reaction centers
+  using the puddle and lake models, respectively.
+- Add tests for photosynthesis calculations in `tests/test_photosynthesis.py`.
 
 ## [0.1.0] - 2026-12-18
 
