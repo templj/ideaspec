@@ -1,6 +1,6 @@
 # ideaspec
 
-`ideaspec` is a Python package for working with idea data, including loading JSON files into pandas DataFrames.
+`ideaspec` is a Python package for working with IDEAspec files.
 
 ## License
 
