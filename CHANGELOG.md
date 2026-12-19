@@ -9,6 +9,7 @@ Notable changes to this project are documented here.
 - Add `get_effective_extinction_coefficients` to provide a labeled DataFrame
   of photosynthetic effective extinction coefficients by component and wavelength.
 - Add `flatten_list` to flatten a list of lists by one level.
+- Add `subtract_linear_baseline` to fit and subtract a linear baseline from a trace.
 - Add `calculate_delta_absorbance` to calculate `-log10(raw / reference)`
   for pandas Series or DataFrames.
 - Add `calculate_fv_fm` to calculate the maximum quantum yield of PSII from
