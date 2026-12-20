@@ -104,14 +104,15 @@ def calculate_vh_plus(gh_plus: float, ecs_t: float) -> float:
 def calculate_gh_plus(time_constant: float) -> float:
     """Calculate proton conductivity as the inverse decay time constant.
 
-    The result has inverse-time units, based on the units used for
-    ``time_constant``.
+    The result has inverse-time units. ``time_constant`` must be in seconds,
+    so the result is in inverse seconds.
 
     Args:
-        time_constant: Positive time constant from the ECS exponential fit.
+        time_constant: Positive time constant from the ECS exponential fit,
+            in seconds.
 
     Returns:
-        ``1 / time_constant``.
+        ``1 / time_constant``, in inverse seconds.
 
     Raises:
         ValueError: If ``time_constant`` is not positive.
