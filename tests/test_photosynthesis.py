@@ -43,9 +43,15 @@ class CalculateQeSvTests(unittest.TestCase):
 
     def test_zero_denominator(self):
         for fm_prime, fm_double_prime in ((0, 400), (300, 0)):
-            with self.subTest(fm_prime=fm_prime, fm_double_prime=fm_double_prime):
-                with self.assertRaises(ZeroDivisionError):
-                    idea.calculate_qe_sv(fm=600, fm_prime=fm_prime, fm_double_prime=fm_double_prime)
+            with (
+                self.subTest(fm_prime=fm_prime, fm_double_prime=fm_double_prime),
+                self.assertRaises(ZeroDivisionError),
+            ):
+                idea.calculate_qe_sv(
+                    fm=600,
+                    fm_prime=fm_prime,
+                    fm_double_prime=fm_double_prime,
+                )
 
 
 class CalculateQeTests(unittest.TestCase):

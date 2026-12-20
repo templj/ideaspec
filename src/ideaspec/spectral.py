@@ -3,7 +3,6 @@
 import numpy as np
 import pandas as pd
 
-
 _EFFECTIVE_EXTINCTION_COEFFICIENTS = {
     475: [-0.75, 0.00, 0.05, 1.00],
     488: [-0.38, -0.10, 0.15, 0.55],
