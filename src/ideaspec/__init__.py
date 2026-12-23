@@ -22,7 +22,7 @@ from .photosynthesis import (
     calculate_ql,
     calculate_qp,
 )
-from .processing import flatten_list, subtract_linear_baseline
+from .processing import flatten_list, subtract_burn_in, subtract_linear_baseline
 from .spectral import (
     calculate_delta_absorbance,
     get_effective_extinction_coefficients,
@@ -50,5 +50,6 @@ __all__ = [
     "flatten_list",
     "get_effective_extinction_coefficients",
     "load_JSON_to_df",
+    "subtract_burn_in",
     "subtract_linear_baseline",
 ]

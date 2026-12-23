@@ -6,6 +6,13 @@ Notable changes to this project are documented here.
 
 ### Added
 
+- Add `subtract_burn_in` to fit and subtract an LED burn-in artifact from a trace
+  using a one- or two-phase exponential decay.
+
+## [0.1.2] - 2026-12-23
+
+### Added
+
 - Add a `filepath` column to `load_JSON_to_df` output, giving each file's path
   relative to the loaded folder.
 - Add a `sample_name` column to `load_JSON_to_df` output, containing the part of
@@ -32,7 +39,7 @@ Notable changes to this project are documented here.
   (Tietz et al. 2017). A misplaced parenthesis in 0.1.1 gave incorrect values;
   NPQt values calculated with that version should be recalculated.
 
-## [0.1.1] - 2026-12-18
+## [0.1.1] - 2026-12-19
 
 ### Added
 
