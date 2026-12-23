@@ -2,7 +2,15 @@
 
 Notable changes to this project are documented here.
 
-## [0.1.1] - unreleased
+## [Unreleased]
+
+### Fixed
+
+- Correct the `calculate_npqt` formula to `4.88 / ((Fm′ / Fo′) - 1) - 1`
+  (Tietz et al. 2017). A misplaced parenthesis in 0.1.1 gave incorrect values;
+  NPQt values calculated with that version should be recalculated.
+
+## [0.1.1] - 2026-12-18
 
 ### Added
 

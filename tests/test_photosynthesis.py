@@ -18,7 +18,18 @@ class CalculateFvFmTests(unittest.TestCase):
 
 class CalculateNpqtTests(unittest.TestCase):
     def test_returns_npqt(self):
-        self.assertAlmostEqual(idea.calculate_npqt(fm_prime=400, fo_prime=100), -0.78)
+        # 4.88 / (400 / 100 - 1) - 1 = 4.88 / 3 - 1
+        self.assertAlmostEqual(
+            idea.calculate_npqt(fm_prime=400, fo_prime=100),
+            0.6266667,
+        )
+
+    def test_unquenched_leaf_is_zero(self):
+        self.assertAlmostEqual(idea.calculate_npqt(fm_prime=588, fo_prime=100), 0.0)
+
+    def test_equal_fo_prime_and_fm_prime(self):
+        with self.assertRaises(ZeroDivisionError):
+            idea.calculate_npqt(fm_prime=100, fo_prime=100)
 
     def test_zero_fo_prime(self):
         with self.assertRaises(ZeroDivisionError):

@@ -24,7 +24,7 @@ def calculate_fv_fm(fo: float, fm: float) -> float:
 def calculate_npqt(fm_prime: float, fo_prime: float) -> float:
     """Calculate total nonphotochemical quenching (NPQt).
 
-    NPQt is calculated as ``(4.88 / (Fm_prime / Fo_prime) - 1) - 1``.
+    NPQt is calculated as ``4.88 / ((Fm_prime / Fo_prime) - 1) - 1``.
 
     Args:
         fm_prime: Maximum fluorescence in the light-adapted state (Fm′).
@@ -34,7 +34,8 @@ def calculate_npqt(fm_prime: float, fo_prime: float) -> float:
         The NPQt value as a float.
 
     Raises:
-        ZeroDivisionError: If ``fm_prime`` or ``fo_prime`` is zero.
+        ZeroDivisionError: If ``fo_prime`` is zero or ``fm_prime`` equals
+            ``fo_prime``.
 
     Source:
         Tietz, S., Hall, C. C., Cruz, J. A., Kramer, D. M. (2017). NPQ(T): a
@@ -43,7 +44,7 @@ def calculate_npqt(fm_prime: float, fo_prime: float) -> float:
         antenna complexes. Plant. Cell Environ. 40(8), 1243–1255.
         doi:10.1111/pce.12924
     """
-    return (4.88 / (fm_prime / fo_prime) - 1) - 1
+    return 4.88 / ((fm_prime / fo_prime) - 1) - 1
 
 
 def calculate_qi(fm: float, fm_double_prime: float) -> float:
