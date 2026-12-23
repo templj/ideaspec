@@ -1,6 +1,6 @@
 [project]
 name = "ideaspec"
-version = "0.1.1"
+version = "0.1.2"
 description = "Library for processing and analyzing IDEA spec files"
 readme = "README.md"
 license = "MIT"
