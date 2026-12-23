@@ -4,8 +4,30 @@ Notable changes to this project are documented here.
 
 ## [Unreleased]
 
+### Added
+
+- Add a `filepath` column to `load_JSON_to_df` output, giving each file's path
+  relative to the loaded folder.
+- Add a `sample_name` column to `load_JSON_to_df` output, containing the part of
+  the filename before the first `.`.
+- Support `.JSON` extensions and files containing a list of JSON objects in
+  `load_JSON_to_df`.
+- Add tests for `load_JSON_to_df` in `tests/test_parsing.py`.
+
+### Changed
+
+- Number `load_JSON_to_df` rows from zero after sorting.
+- Raise `FileNotFoundError` from `load_JSON_to_df` when the folder is missing or
+  contains no JSON files, and name the file when its contents cannot be loaded.
+
 ### Fixed
 
+- Keep the full filename in `load_JSON_to_df` when it contains dots. Previously,
+  `2026.12.20_wt.json` was loaded as `2026`.
+- Read JSON files as UTF-8 in `load_JSON_to_df`, so characters such as `µ` load
+  correctly on Windows.
+- Load files without a `start_time` in `load_JSON_to_df` instead of raising
+  `KeyError`.
 - Correct the `calculate_npqt` formula to `4.88 / ((Fm′ / Fo′) - 1) - 1`
   (Tietz et al. 2017). A misplaced parenthesis in 0.1.1 gave incorrect values;
   NPQt values calculated with that version should be recalculated.
